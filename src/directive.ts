@@ -1,4 +1,4 @@
-import type { DirectiveBinding } from "vue";
+import type { Directive } from "vue";
 
 const originalDisplayMap = new WeakMap<HTMLElement, string>();
 
@@ -9,20 +9,38 @@ function setDisplay(el: HTMLElement, value: boolean) {
   } else {
     if (!originalDisplayMap.has(el)) {
       const currentDisplay = el.style.display || getComputedStyle(el).display;
-      originalDisplayMap.set(el, currentDisplay);
+      originalDisplayMap.set(el, currentDisplay === "none" ? "" : currentDisplay);
     }
     el.style.setProperty("display", "none", "important");
   }
 }
 
-export const vShowImportant = {
-  mounted(el: HTMLElement, binding: DirectiveBinding<boolean>) {
-    setDisplay(el, binding.value);
+export const vShowImportant: Directive<HTMLElement, boolean> = {
+  beforeMount(el, { value }, { transition }) {
+    if (transition && value) transition.beforeEnter(el);
+    else setDisplay(el, value);
   },
-  updated(el: HTMLElement, binding: DirectiveBinding<boolean>) {
-    setDisplay(el, binding.value);
+  mounted(el, { value }, { transition }) {
+    if (transition && value) transition.enter(el);
   },
-  unmounted(el: HTMLElement) {
+  updated(el, { value, oldValue }, { transition }) {
+    if (!value === !oldValue) return;
+    if (transition) {
+      if (value) {
+        transition.beforeEnter(el);
+        setDisplay(el, true);
+        transition.enter(el);
+      } else {
+        transition.leave(el, () => setDisplay(el, false));
+      }
+    } else {
+      setDisplay(el, value);
+    }
+  },
+  beforeUnmount(el, { value }) {
+    setDisplay(el, value);
+  },
+  unmounted(el) {
     originalDisplayMap.delete(el);
-  }
+  },
 };

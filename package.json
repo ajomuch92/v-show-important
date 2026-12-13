@@ -31,10 +31,10 @@
   "homepage": "https://github.com/ajomuch92/v-show-important#readme",
   "dependencies": {
     "typescript": "^5.9.3",
-    "vue": "^3.5.22"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@types/node": "^24.7.0"
+    "@types/node": "^24.19.5"
   },
   "peerDependencies": {
     "vue": "^3.0.0"

@@ -91,6 +91,30 @@ or restores the element's original `display` value when visible.
 
 ---
 
+## 🔍 Example: `v-show` vs `v-show-important`
+
+Utility classes like Tailwind's `!flex` use `!important`, so the regular `v-show` (which sets `display: none` without `!important`) can't hide the element:
+
+```vue
+<template>
+  <button @click="open = !open">Toggle</button>
+
+  <!-- ❌ Stays visible: `!flex` wins over v-show's inline `display: none` -->
+  <nav v-show="open" class="!flex gap-4">...</nav>
+
+  <!-- ✅ Hides correctly: `display: none !important` inline beats the class -->
+  <nav v-show-important="open" class="!flex gap-4">...</nav>
+</template>
+
+<script setup lang="ts">
+import { ref } from "vue";
+
+const open = ref(false);
+</script>
+```
+
+---
+
 ## ✨ Transitions
 
 Just like `v-show`, the directive works with Vue's `<Transition>` component:

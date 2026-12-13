@@ -87,7 +87,32 @@ Under the hood, it sets:
 display: none !important;
 ```
 
-or clears it when visible.
+or restores the element's original `display` value when visible.
+
+---
+
+## ✨ Transitions
+
+Just like `v-show`, the directive works with Vue's `<Transition>` component:
+
+```vue
+<template>
+  <Transition name="fade">
+    <div v-show-important="isVisible">I fade in and out</div>
+  </Transition>
+</template>
+
+<style>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>
+```
 
 ---
 
@@ -100,7 +125,8 @@ You can safely import and use it in any TypeScript Vue 3 project.
 ## 💡 Notes
 
 - Works only with **Vue 3**.
-- Does not modify transitions or animations from `v-show`.
+- Supports `<Transition>` enter/leave animations, same as `v-show`.
+- Elements initially hidden by CSS (`display: none`) become visible when the value turns `true`.
 - Perfect for use with Tailwind CSS or other frameworks that often override display properties.
 
 ---

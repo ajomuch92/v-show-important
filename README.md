@@ -1,5 +1,8 @@
 # v-show-important
 
+[![npm version](https://img.shields.io/npm/v/v-show-important.svg)](https://www.npmjs.com/package/v-show-important)
+[![license](https://img.shields.io/npm/l/v-show-important.svg)](./LICENSE)
+
 A simple Vue 3 directive that works like `v-show`, but forces the `display` property with `!important`.
 
 ---
@@ -52,7 +55,7 @@ const isVisible = ref(true);
 
 ### 2. Use locally (optional)
 
-If you prefer to register the directive manually inside a component:
+If you prefer to use the directive only in a specific component, just import it. In `<script setup>`, any variable starting with `v` is available as a directive in the template:
 
 ```vue
 <template>
@@ -65,14 +68,16 @@ import { ref } from "vue";
 
 const isVisible = ref(false);
 </script>
+```
 
-<script lang="ts">
+With the Options API, register it in `directives`:
+
+```ts
+import { vShowImportant } from "v-show-important";
+
 export default {
-  directives: {
-    showImportant: vShowImportant
-  }
+  directives: { showImportant: vShowImportant },
 };
-</script>
 ```
 
 ---
@@ -152,6 +157,7 @@ You can safely import and use it in any TypeScript Vue 3 project.
 - Supports `<Transition>` enter/leave animations, same as `v-show`.
 - Elements initially hidden by CSS (`display: none`) become visible when the value turns `true`.
 - Perfect for use with Tailwind CSS or other frameworks that often override display properties.
+- When visible, the element's original `display` is restored **with** `!important`, so it overrides responsive classes like `md:hidden`. Avoid combining it with classes that change `display`.
 
 ---
 
